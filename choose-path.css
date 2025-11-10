@@ -1,0 +1,116 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #151518, #0e0e10 80%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.logo img {
+    width: 120px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px rgba(108,99,255,0.5));
+}
+
+.container {
+    position: relative;
+    background: rgba(20, 20, 25, 0.95);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(108,99,255,0.2);
+    width: 420px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    border: 1px solid rgba(108,99,255,0.3);
+    animation: fadeUp 0.8s ease-out;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.form-subtitle {
+    color: #b3a7ff;
+    margin-bottom: 30px;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.choice {
+    background: rgba(108,99,255,0.08);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.choice:hover {
+    background: rgba(108,99,255,0.15);
+    transform: translateY(-3px);
+}
+
+.choice.selected {
+    border-color: #6c63ff;
+    background: rgba(108,99,255,0.25);
+    box-shadow: 0 0 15px rgba(108,99,255,0.4);
+}
+
+.choice img {
+    width: 60px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 6px rgba(108,99,255,0.4));
+}
+
+.choice h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.choice p {
+    font-size: 14px;
+    color: #b3a7ff;
+}
+
+.submit-btn {
+    margin-top: 25px;
+    background: linear-gradient(90deg, #6c63ff, #948eff);
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.submit-btn:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(108,99,255,0.5);
+    transform: translateY(-2px);
+}

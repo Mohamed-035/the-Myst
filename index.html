@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us - the Myst</title>
+    <link rel="stylesheet" href="stylles.css">
+</head>
+<body>
+    <div class="logo">
+        <img src="photo_2025-11-10_20-02-42.jpg" alt="The Myst Logo">
+    </div>
+
+    <div class="container">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-content">
+                <div class="form-wrapper">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="register">Join Us</button>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <form id="registerForm" class="form-container active" data-form="register">
+                        <h2 class="form-title">Create Your Account</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    name="firstName" 
+                                    placeholder="John"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    name="lastName" 
+                                    placeholder="Doe"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study">What You Study</label>
+                            <input 
+                                type="text" 
+                                id="study" 
+                                name="study" 
+                                placeholder="Computer Science"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gmail">Gmail</label>
+                            <input 
+                                type="email" 
+                                id="gmail" 
+                                name="gmail" 
+                                placeholder="your.email@gmail.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="discord">Discord Username</label>
+                            <input 
+                                type="text" 
+                                id="discord" 
+                                name="discord" 
+                                placeholder="YourUsername#1234"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="submit-btn">Create Account</button>
+                        <p class="success-message" id="successMessage"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="seal"></div>
+    </div>
+
+    <script>
+        // التعامل مع النموذج بدون إرسال بيانات إلى الخادم
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault(); // منع التحديث الافتراضي
+
+            // أخذ البيانات من الحقول
+            const userData = {
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                study: document.getElementById("study").value,
+                gmail: document.getElementById("gmail").value,
+                discord: document.getElementById("discord").value
+            };
+
+            // حفظها في Local Storage
+            localStorage.setItem("userData", JSON.stringify(userData));
+
+            // رسالة مؤقتة
+            const msg = document.getElementById("successMessage");
+            msg.textContent = "✅ Account saved locally!";
+            msg.style.color = "lime";
+            
+            // الانتقال بعد ثانيتين إلى صفحة أخرى
+            setTimeout(() => {
+                window.location.href = "choose-path.html";
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
